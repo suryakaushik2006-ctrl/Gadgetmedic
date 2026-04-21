@@ -1,0 +1,425 @@
+IF OBJECT_ID ('dbo.AppUsers') IS NOT NULL
+	DROP TABLE dbo.AppUsers
+GO
+
+CREATE TABLE dbo.AppUsers
+	(
+	AUId                  INT NOT NULL,
+	AUDomain              VARCHAR (30) NOT NULL,
+	AULoginId             VARCHAR (30) NOT NULL,
+	AUPassword1           VARCHAR (100) NOT NULL,
+	AUPasswordUpdatedAt1  DATETIME NULL,
+	AUForcePasswordChange VARCHAR (1) NULL,
+	AUStatus              VARCHAR (1) NOT NULL,
+	AUReason              VARCHAR (100) NULL,
+	AUFailedLoginCount    INT NULL,
+	AUType                INT NOT NULL,
+	AUSalutation          VARCHAR (10) NOT NULL,
+	AUFirstName           VARCHAR (50) NOT NULL,
+	AUMiddleName          VARCHAR (30) NULL,
+	AULastName            VARCHAR (30) NULL,
+	AUTelephone           VARCHAR (30) NULL,
+	AUMobile              VARCHAR (30) NOT NULL,
+	AUEmail               VARCHAR (50) NOT NULL,
+	AUSecuritySettings    VARCHAR (250) NULL,
+	AURmIds               VARCHAR (1000) NULL,
+	AURecordCreator       INT NOT NULL,
+	AURecordCreateTime    DATETIME NOT NULL,
+	AURecordUpdator       INT NULL,
+	AURecordUpdateTime    DATETIME NULL,
+	AURecordVersion       INT NOT NULL,
+	CONSTRAINT PK__AppUsers__0571F6BE11158940 PRIMARY KEY (AUId)
+	)
+GO
+
+IF OBJECT_ID ('dbo.AppUsers_A') IS NOT NULL
+	DROP TABLE dbo.AppUsers_A
+GO
+
+CREATE TABLE dbo.AppUsers_A
+	(
+	AUId                  INT NOT NULL,
+	AUDomain              VARCHAR (30) NOT NULL,
+	AULoginId             VARCHAR (30) NOT NULL,
+	AUPassword1           VARCHAR (100) NOT NULL,
+	AUPasswordUpdatedAt1  DATETIME NULL,
+	AUForcePasswordChange VARCHAR (1) NULL,
+	AUStatus              VARCHAR (1) NOT NULL,
+	AUReason              VARCHAR (100) NULL,
+	AUFailedLoginCount    INT NULL,
+	AUType                INT NOT NULL,
+	AUSalutation          VARCHAR (10) NOT NULL,
+	AUFirstName           VARCHAR (50) NOT NULL,
+	AUMiddleName          VARCHAR (30) NULL,
+	AULastName            VARCHAR (30) NULL,
+	AUTelephone           VARCHAR (30) NULL,
+	AUMobile              VARCHAR (30) NOT NULL,
+	AUEmail               VARCHAR (50) NOT NULL,
+	AUSecuritySettings    VARCHAR (250) NULL,
+	AURmIds               VARCHAR (1000) NULL,
+	AURecordCreator       INT NOT NULL,
+	AURecordCreateTime    DATETIME NOT NULL,
+	AURecordUpdator       INT NULL,
+	AURecordUpdateTime    DATETIME NULL,
+	AURecordVersion       INT NOT NULL,
+	Action                VARCHAR (1) NOT NULL,
+	ActionTime            DATETIME NOT NULL,
+	UserId                INT NOT NULL
+	)
+GO
+
+IF OBJECT_ID ('dbo.passwordchangelog') IS NOT NULL
+	DROP TABLE dbo.passwordchangelog
+GO
+
+CREATE TABLE dbo.passwordchangelog
+	(
+	PCLId               INT NOT NULL,
+	PCLAuId             INT NOT NULL,
+	PCLType             INT NOT NULL,
+	PCLPassword         VARCHAR (50) NOT NULL,
+	PCLRecordCreator    INT NOT NULL,
+	PCLRecordCreateTime DATETIME NOT NULL,
+	PCLRecordVersion    INT NOT NULL,
+	CONSTRAINT PK__password__75282B3D1920BF5C PRIMARY KEY (PCLId)
+	)
+GO
+
+IF OBJECT_ID ('dbo.FileUploads') IS NOT NULL
+	DROP TABLE dbo.FileUploads
+GO
+
+CREATE TABLE dbo.FileUploads
+	(
+	FUId               INT NOT NULL,
+	FUType             VARCHAR (10) NOT NULL,
+	FUFileName         VARCHAR (50) NOT NULL,
+	FUStoreType        VARCHAR (1) NOT NULL,
+	FUFileStore        VARCHAR (200) NULL,
+	FUFileId           BIGINT NULL,
+	FUUniqueKey        VARCHAR (50) NULL,
+	FURecordCount      INT NOT NULL,
+	FUStatus           VARCHAR (1) NOT NULL,
+	FUSuccessCount     INT NULL,
+	FUErrorCount       INT NULL,
+	FURemarks          VARCHAR (100) NULL,
+	FUReturnFileName   VARCHAR (50) NULL,
+	FUReturnFileId     BIGINT NULL,
+	FUAuId             INT NOT NULL,
+	FUDomain           VARCHAR (30) NOT NULL,
+	FURecordCreateTime DATETIME NOT NULL,
+	FURecordUpdateTime DATETIME NULL,
+	FURecordVersion    INT NOT NULL,
+	CONSTRAINT PK__FileUplo__9DD71A246C190EBB PRIMARY KEY (FUId)
+	)
+GO
+
+IF OBJECT_ID ('dbo.loginsessions') IS NOT NULL
+	DROP TABLE dbo.loginsessions
+GO
+
+CREATE TABLE dbo.loginsessions
+	(
+	LSId                INT NOT NULL,
+	LSAuId              INT NOT NULL,
+	LSMode              INT NULL,
+	LSStatus            VARCHAR (1) NOT NULL,
+	LSSessionKey        VARCHAR (50) NULL,
+	LSRestrictedToGroup VARCHAR (30) NULL,
+	LSReason            VARCHAR (100) NULL,
+	LSDetails           VARCHAR (100) NULL,
+	LSRecordCreateTime  DATETIME NOT NULL,
+	LSRecordUpdator     INT NULL,
+	LSRecordUpdateTime  DATETIME NULL,
+	CONSTRAINT PK__loginses__75F3783E440B1D61 PRIMARY KEY (LSId)
+	)
+GO
+
+IF OBJECT_ID ('dbo.REFCODES') IS NOT NULL
+	DROP TABLE dbo.REFCODES
+GO
+
+CREATE TABLE dbo.REFCODES
+	(
+	RECID               INT NOT NULL,
+	RECCODE             VARCHAR (30) NOT NULL,
+	RECCODEDESC         VARCHAR (100) DEFAULT (NULL) NULL,
+	RECDATATYPE         INT NOT NULL,
+	RECCONFIG           VARCHAR (1000) DEFAULT (NULL) NULL,
+	RECFLAGS            INT NOT NULL,
+	RECRECORDCREATOR    INT NOT NULL,
+	RECRECORDCREATETIME DATETIME NOT NULL,
+	RECRECORDUPDATOR    INT DEFAULT (NULL) NULL,
+	RECRECORDUPDATE     DATETIME DEFAULT (NULL) NULL,
+	RECRECORDVERSION    INT DEFAULT (NULL) NULL,
+	CONSTRAINT PK_RECID PRIMARY KEY (RECID)
+	)
+GO
+
+IF OBJECT_ID ('dbo.REFCODEVALUES') IS NOT NULL
+	DROP TABLE dbo.REFCODEVALUES
+GO
+
+CREATE TABLE dbo.REFCODEVALUES
+	(
+	RCVID               INT NOT NULL,
+	RCVRECID            INT NOT NULL,
+	RCVSEQNO            INT NOT NULL,
+	RCVVALUE            VARCHAR (500) NOT NULL,
+	RCVDESC             VARCHAR (1000) NOT NULL,
+	RCVRECORDCREATOR    INT NOT NULL,
+	RCVRECORDCREATETIME DATETIME NOT NULL,
+	RCVRECORDUPDATOR    INT DEFAULT (NULL) NULL,
+	RCVRECORDUPDATE     DATETIME DEFAULT (NULL) NULL,
+	RCVRECORDVERSION    INT DEFAULT (NULL) NULL,
+	CONSTRAINT PK_RCVID PRIMARY KEY (RCVID)
+	)
+GO
+
+IF OBJECT_ID ('dbo.REFCODEVALUES_A') IS NOT NULL
+	DROP TABLE dbo.REFCODEVALUES_A
+GO
+
+CREATE TABLE dbo.REFCODEVALUES_A
+	(
+	RCVID               INT NOT NULL,
+	RCVRECID            INT NOT NULL,
+	RCVSEQNO            INT NOT NULL,
+	RCVVALUE            VARCHAR (500) NOT NULL,
+	RCVDESC             VARCHAR (1000) NOT NULL,
+	RCVRECORDCREATOR    INT NOT NULL,
+	RCVRECORDCREATETIME DATETIME NOT NULL,
+	RCVRECORDUPDATOR    INT DEFAULT (NULL) NULL,
+	RCVRECORDUPDATE     DATETIME DEFAULT (NULL) NULL,
+	RCVRECORDVERSION    INT DEFAULT (NULL) NULL,
+	Action              VARCHAR (1) NOT NULL,
+	ActionTime          DATETIME NOT NULL,
+	UserId              INT NOT NULL
+	)
+GO
+
+IF OBJECT_ID ('dbo.RegistryEntries') IS NOT NULL
+	DROP TABLE dbo.RegistryEntries
+GO
+
+CREATE TABLE dbo.RegistryEntries
+	(
+	REId               INT NOT NULL,
+	REName             VARCHAR (62) NOT NULL,
+	RERNId             INT NOT NULL,
+	REDataType         INT NOT NULL,
+	REStructureRNId    INT NULL,
+	REFlags            INT NOT NULL,
+	REValue            VARCHAR (254) NULL,
+	REDescription      VARCHAR (254) NULL,
+	RERecordCreator    INT NOT NULL,
+	RERecordCreateTime DATETIME NOT NULL,
+	RERecordUpdator    INT NULL,
+	RERecordUpdateTime DATETIME NULL,
+	RERecordVersion    INT NOT NULL,
+	CONSTRAINT PK_REId PRIMARY KEY (REId)
+	)
+GO
+
+IF OBJECT_ID ('dbo.RegistryEntryValues') IS NOT NULL
+	DROP TABLE dbo.RegistryEntryValues
+GO
+
+CREATE TABLE dbo.RegistryEntryValues
+	(
+	REVId               INT NOT NULL,
+	REVREId             INT NOT NULL,
+	REVSeqNo            INT NOT NULL,
+	REVKey              VARCHAR (60) NULL,
+	REVValue            VARCHAR (4000) NOT NULL,
+	REVRecordCreator    INT NOT NULL,
+	REVRecordCreateTime DATETIME NOT NULL,
+	REVRecordUpdator    INT NULL,
+	REVRecordUpdateTime DATETIME NULL,
+	REVRecordVersion    INT NOT NULL,
+	CONSTRAINT PK_REVId PRIMARY KEY (REVId)
+	)
+GO
+
+IF OBJECT_ID ('dbo.RegistryEntryValues_A') IS NOT NULL
+	DROP TABLE dbo.RegistryEntryValues_A
+GO
+
+CREATE TABLE dbo.RegistryEntryValues_A
+	(
+	REVId               INT NOT NULL,
+	REVREId             INT NOT NULL,
+	REVSeqNo            INT NOT NULL,
+	REVKey              VARCHAR (60) NULL,
+	REVValue            VARCHAR (4000) NOT NULL,
+	REVRecordCreator    INT NOT NULL,
+	REVRecordCreateTime DATETIME NOT NULL,
+	REVRecordUpdator    INT NULL,
+	REVRecordUpdateTime DATETIME NULL,
+	REVRecordVersion    INT NOT NULL,
+	Action              VARCHAR (1) NOT NULL,
+	ActionTime          DATETIME NOT NULL,
+	UserId              INT NOT NULL
+	)
+GO
+
+IF OBJECT_ID ('dbo.RegistryNodes') IS NOT NULL
+	DROP TABLE dbo.RegistryNodes
+GO
+
+CREATE TABLE dbo.RegistryNodes
+	(
+	RNId               INT NOT NULL,
+	RNName             VARCHAR (62) NOT NULL,
+	RNParentId         INT NULL,
+	RNDescription      VARCHAR (254) NULL,
+	RNRecordCreator    INT NOT NULL,
+	RNRecordCreateTime DATETIME NOT NULL,
+	RNRecordUpdator    INT NULL,
+	RNRecordUpdateTime DATETIME NULL,
+	RNRecordVersion    INT NOT NULL,
+	CONSTRAINT PK_RNId PRIMARY KEY (RNId)
+	)
+GO
+
+IF OBJECT_ID ('dbo.rolemaster') IS NOT NULL
+	DROP TABLE dbo.rolemaster
+GO
+
+CREATE TABLE dbo.rolemaster
+	(
+	RMId               INT NOT NULL,
+	RMName             VARCHAR (30) NOT NULL,
+	RMDesc             VARCHAR (100) NULL,
+	RMUserTypes        VARCHAR (200) NULL,
+	RMOwner            VARCHAR (30) NULL,
+	RMActions          VARCHAR (1000) NULL,
+	RMActive           VARCHAR (1) NULL,
+	RMRecordCreator    INT NOT NULL,
+	RMRecordCreateTime DATETIME NOT NULL,
+	RMRecordUpdator    INT NULL,
+	RMRecordUpdateTime DATETIME NULL,
+	RMRecordVersion    INT NOT NULL,
+	CONSTRAINT PK__rolemast__4746898820C1E124 PRIMARY KEY (RMId)
+	)
+GO
+
+IF OBJECT_ID ('dbo.SEQUENCES') IS NOT NULL
+	DROP TABLE dbo.SEQUENCES
+GO
+
+CREATE TABLE dbo.SEQUENCES
+	(
+	SEQID          INT NOT NULL,
+	SEQTableName   VARCHAR (255) NOT NULL,
+	SEQNextId      INT NOT NULL,
+	SEQIncrementBy INT NOT NULL
+	)
+GO
+
+IF OBJECT_ID ('dbo.verificationkeys') IS NOT NULL
+	DROP TABLE dbo.verificationkeys
+GO
+
+CREATE TABLE dbo.verificationkeys
+	(
+	VKId               INT NOT NULL,
+	VKType             VARCHAR (10) NOT NULL,
+	VKSecretKey        VARCHAR (50) NOT NULL,
+	VKParameters       VARCHAR (250) NOT NULL,
+	VKExpiry           DATETIME NOT NULL,
+	VKRecordCreator    INT NOT NULL,
+	VKRecordCreateTime DATETIME NOT NULL,
+	VKRecordVersion    INT NOT NULL,
+	CONSTRAINT PK__verifica__1179BDD91CF15040 PRIMARY KEY (VKId)
+	)
+GO
+
+IF OBJECT_ID ('verificationotps') IS NOT NULL
+	DROP TABLE verificationotps
+GO
+
+CREATE TABLE verificationotps (
+	VOId int NOT NULL,
+	VOAuId int ,
+	VOMethod varchar(10) ,
+	VOKey varchar(50) ,
+	VOOtp varchar(10) NOT NULL,
+	VOUrl varchar(2000) NOT NULL,
+	VOHash varchar(50) ,
+	VOExpiry datetime NOT NULL,
+	VOActive varchar(1) NOT NULL,
+	VOSendCount int ,
+	VORetryCount int ,
+	VORecordCreator int NOT NULL,
+	VORecordCreateTime datetime NOT NULL,
+	VORecordVersion int NOT NULL,
+	PRIMARY KEY (VOId)
+);
+
+GO
+
+IF OBJECT_ID ('excellex_sessions') IS NOT NULL
+	DROP TABLE dbo.excellex_sessions
+GO
+
+CREATE TABLE excellex_sessions
+	(
+	id           VARCHAR (100) NOT NULL,
+	status       CHAR (1) NOT NULL,
+	max_inactive INT NOT NULL,
+	fix_expiry   CHAR (1) NOT NULL,
+	expiry       BIGINT NOT NULL,
+	PRIMARY KEY (id)
+	)
+GO
+
+IF OBJECT_ID ('excellex_sessions_attributes') IS NOT NULL
+	DROP TABLE excellex_sessions_attributes
+GO
+
+CREATE TABLE excellex_sessions_attributes
+	(
+	session_id   VARCHAR (100) NOT NULL,
+	name         CHAR (100) NOT NULL,
+	max_inactive INT NOT NULL,
+	expiry       BIGINT NOT NULL,
+	fix_expiry   CHAR (1) NOT NULL,
+	value        VARCHAR (4000) NOT NULL,
+	PRIMARY KEY (session_id,name)
+	)
+GO
+
+
+IF OBJECT_ID ('dbo.nextval') IS NOT NULL
+	DROP PROCEDURE dbo.nextval
+GO
+
+create PROCEDURE [dbo].[nextval]
+                 @sequence varchar(100),
+                 @sequence_id INT OUTPUT,
+                 @increment_step INT OUTPUT
+               AS
+select @sequence_id=0
+               UPDATE sequences
+               SET    @sequence_id = SEQNEXTID = SEQNEXTID + SEQINCREMENTBY,
+	       @increment_step = SEQINCREMENTBY = SEQINCREMENTBY
+               WHERE  SEQTABLENAME = @sequence
+if @sequence_id > 0 
+begin
+	select @sequence_id=@sequence_id-@increment_step+1
+	RETURN @sequence_id
+end
+select @increment_step=1
+select @sequence_id=@increment_step
+declare @max_id int
+select @max_id=(isnull(max(seqid),0)+1) from sequences
+insert into sequences values(@max_id,@sequence,@sequence_id,@increment_step)
+return @sequence_id
+
+GO
+
+INSERT INTO AppUsers (AUId, AUDomain, AULoginId, AUPassword1, AUPasswordUpdatedAt1, AUForcePasswordChange, AUStatus, AUReason, AUFailedLoginCount, AUType, AUSalutation, AUFirstName, AUMiddleName, AULastName, AUTelephone, AUMobile, AUEmail, AUSecuritySettings, AURMIds, AURecordCreator, AURecordCreateTime, AURecordUpdator, AURecordUpdateTime, AURecordVersion)
+VALUES (1, 'TEST', 'ADMIN', '7c4a8d09ca3762af61e59520943dc26494f8941b', '2020-01-01', 'N', 'A', NULL, NULL, 1, 'Mr.', 'Admin', NULL, NULL, NULL, '3453453345', 'q@a.com', NULL, '[0]', 0, getdate(), NULL, NULL, 1);
+
+INSERT INTO rolemaster VALUES (0, 'GlobalRole', 'Global Role', '["1"]', 'TEST', '[0]', 'Y', 0, getdate(), NULL, NULL, 1);

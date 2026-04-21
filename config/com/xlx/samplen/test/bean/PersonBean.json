@@ -1,0 +1,264 @@
+{
+"name" : "person",
+"tableName" : "Persons",
+"columnPrefix" : "PER",
+"desc" : "Persons",
+"fields" : [
+		{
+			"name": "id",
+			"fieldType":"PRIMARY",
+			"autoNum":true
+		},
+		{
+			"ref": "com/xlx/samplen/config/Name.json"
+		},
+		{
+			"name": "photo",
+			"label": "Photo",
+			"dataType":"STRING",
+			"maxLength":50
+		},
+		{
+			"name": "gender",
+			"label":"Gender",
+			"dataType": "STRING",
+			"maxLength": 1,
+			"dataSetType":"STATIC",
+			"dataSetValues":["M","F"]
+		},
+		{
+			"name": "selfEmployed",
+			"label": "Is Self Employed",
+			"dataType": "STRING",
+			"maxLength": 1,
+			"notNull": true,
+			"dataSetType":"ENUM",
+			"dataSetValues":"com.xlx.commonn.CommonAppConstants.YesNo"
+		},
+		{
+			"name": "graduate",
+			"label": "Is Graduate",
+			"dataType": "STRING",
+			"maxLength": 1,
+			"dataSetType":"ENUM",
+			"dataSetValues":"com.xlx.commonn.CommonAppConstants.Yes"
+		},
+		{
+			"name": "age",
+			"label" : "Age",
+			"dataType": "INTEGER",
+			"notNull":true,
+			"minValue":1,
+			"maxValue":150
+		},
+		{
+			"name":"salary",
+			"label": "Salary",
+			"dataType":"DECIMAL",
+			"decimalLength":2,
+			"integerLength":5,
+			"minValue":0,
+			"notNull": true
+		},
+		{
+			"name":"remarks",
+			"label":"Remarks",
+			"dataType":"STRING",
+			"maxLength":200
+		},
+		{
+			"name": "dateOfBirth",
+			"label": "Date of Birth",
+			"dataType":"DATE"
+		},
+		{
+			"name": "bedTime",
+			"label": "Bed Time",
+			"dataType":"TIME"
+		},
+		{
+			"name": "lastSeen",
+			"label": "Last Seen On",
+			"dataType":"DATETIME",
+			"format":"dd-MM-yyyy HH:mm"
+		},
+		{
+			"name":"birthCity",
+			"label":"City Of Birth",
+			"dataType": "STRING",
+			"maxLength": 30,
+			"dataSetType":"REFLIST",
+			"dataSetValues":"CITIES"
+		},
+		{
+			"name":"locId",
+			"label":"Location",
+			"dataType":"STRING",
+			"maxLength":10,
+			"dataSetType":"RESOURCE",
+			"dataSetValues":"location/all"
+		},
+		{
+			"name":"workLocId",
+			"label":"Work Location",
+			"dataType":"STRING",
+			"maxLength":10,
+			"dataSetType":"RESOURCE",
+			"dataSetValues":"location/all"
+		},
+		{
+			"name":"funLocIdList",
+			"label":"Fun Locations",
+			"dataType":"STRING",
+			"maxLength":10,
+			"dbLength":100,
+			"allowMultiple":true,
+			"dataSetType":"RESOURCE",
+			"dataSetValues":"location/all"
+		},
+		{
+			"name": "mobile",
+			"label": "Mobile",
+			"dataType":"STRING",
+			"maxLength": 30,
+			"notNull": true,
+			"pattern": "PATTERN_MOBILE",
+			"patternMessage":"Please ensure the mobile number is valid.E.g. 9878787654, 91 9878787654, +91 9878787654"
+		},
+		{
+			"name": "emailList",
+			"label": "Email",
+			"dataType":"STRING",
+			"maxLength": 50,
+			"allowMultiple": true,
+			"dbLength":200,
+			"maxItems":3,
+			"pattern": "PATTERN_EMAIL",
+			"patternMessage":"Please ensure the email id is valid.E.g. AmitM@gmail.com"
+		},
+		{
+			"name": "favNumberList",
+			"label" : "Favourite Numbers (Single Digit)",
+			"dataType": "INTEGER",
+			"notNull":true,
+			"minValue":0,
+			"maxValue":9,
+			"allowMultiple": true,
+			"dbLength":20,
+			"minItems":1,
+			"maxItems":3
+		},
+		{
+			"name": "impDateList",
+			"label": "Important Dates",
+			"dataType":"DATE",
+			"allowMultiple": true,
+			"dbLength":50,
+			"notNull":true,
+			"minItems":1,
+			"maxItems":3
+		},
+		{
+			"name": "favColorList",
+			"label": "Favourite Colors",
+			"dataType":"STRING",
+			"allowMultiple": true,
+			"dbLength":100,
+			"notNull":true,
+			"minItems":1,
+			"dataSetType":"STATIC",
+			"dataSetValues":[{"text":"Red", "value":"RED"},{"text":"Blue", "value":"BLUE"},{"text":"Green", "value":"GREEN"},{"text":"Orange", "value":"ORANGE"},{"text":"Black", "value":"BLACK"}]
+		},
+		{
+			"name": "workingDayList",
+			"label": "Working Days",
+			"dataType":"STRING",
+			"allowMultiple": true,
+			"dbLength":30,
+			"notNull":true,
+			"minItems":1,
+			"dataSetType":"STATIC",
+			"dataSetValues":[{"text":"Sunday", "value":"0"},{"text":"Monday", "value":"1"},{"text":"Tuesday", "value":"2"},{"text":"Wednesday", "value":"3"},{"text":"Thursday", "value":"4"},{"text":"Friday", "value":"5"},{"text":"Saturday", "value":"6"}]
+		},
+		{
+			"name": "languageList",
+			"label": "Languages",
+			"dataType":"STRING",
+			"allowMultiple": true,
+			"dbLength":30,
+			"notNull":true,
+			"minItems":1,
+			"dataSetType":"STATIC",
+			"dataSetValues":[{"text":"Hindi", "value":"1"},{"text":"Gujarati", "value":"2"},{"text":"Marathi", "value":"3"},{"text":"English", "value":"4"}]
+		},
+		{
+			"name": "married",
+			"label": "Married",
+			"dataType": "STRING",
+			"maxLength": 1,
+			"notNull": true,
+			"dataSetType":"ENUM",
+			"dataSetValues":"com.xlx.commonn.CommonAppConstants.YesNo"
+		},
+		{
+			"name":"spouseName",
+			"label":"Spouse Name",
+			"dataType":"STRING",
+			"maxLength":30
+		},
+		{
+			"name":"favSport",
+			"label":"Favourite Sport",
+			"dataType":"STRING",
+			"maxLength":1,
+			"notNull":true,
+			"dataSetType":"STATIC",
+			"dataSetValues":[{"text":"Cricket", "value":"C"}, {"text":"Foot Ball", "value":"F"}]
+		},
+		{
+			"name":"favSportCountry",
+			"label":"Favourite Sport Country",
+			"dataType":"STRING",
+			"maxLength":30,
+			"notNull":true,
+			"dataSetType":"RESOURCE",
+			"dataSetValues":null
+		},
+		{
+			"name": "hobbyList",
+			"label": "Hobbies",
+			"dataType": "OBJECT",
+			"objectClass": "com.xlx.samplen.test.bean.PersonHobbyBean",
+			"nonDatabase":true,
+			"allowMultiple": true
+		},
+		{
+			"name": "recordCreator",
+			"fieldType":"CREATOR"
+		},
+		{
+			"name": "recordCreateTime",
+			"fieldType":"CREATETIME"
+		},
+		{
+			"name": "recordUpdator",
+			"fieldType":"UPDATOR"
+		},
+		{
+			"name": "recordUpdateTime",
+			"fieldType":"UPDATETIME"
+		},
+		{
+			"name": "recordVersion",
+			"fieldType":"RECORDVERSION"
+		},
+		{
+			"name":"name",
+			"dataType":"STRING",
+			"nonDatabase": true
+		}
+	],
+"fieldGroups": {
+		"update": ["id","salutation","firstName","middleName","lastName","photo","selfEmployed","age","salary","remarks","dateOfBirth","bedTime","lastSeen","birthCity","locId","workLocId","funLocIdList","mobile","emailList","favNumberList","impDateList","favColorList","workingDayList","languageList","hobbyList","married","spouseName","favSport","favSportCountry","recordUpdator","recordUpdateTime","recordVersion"]
+    }
+}

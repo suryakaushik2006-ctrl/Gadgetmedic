@@ -1,0 +1,75 @@
+{
+"name" : "countrystate",
+"tableName" : "CountryStates",
+"columnPrefix" : "CS",
+"desc" : "Country States",
+"fields" : [
+		{
+			"name": "countryCode",
+			"dataType": "STRING",
+			"notNull":true,
+			"maxLength":10,
+			"fieldType":"PRIMARY",
+			"conversion" : ["toUpper"]
+		},
+		{
+			"name": "stateCode",
+			"dataType": "STRING",
+			"notNull":true,
+			"maxLength":10,
+			"fieldType":"PRIMARY",
+			"conversion" : ["toUpper"]
+		},
+		{
+			"name": "name",
+			"label": "Name",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 50,
+			"conversion" : ["toUpper"],
+			"wildCard":"CONTAINS"
+		},
+		{
+			"name": "formationDate",
+			"label": "Date Of Formation",
+			"dataType":"DATE"
+		},
+		{
+			"name": "gdp",
+			"label": "GDP (Crores)",
+			"dataType":"DECIMAL",
+			"integerLength":10,
+			"decimalLength":2
+		},
+		{
+			"name":"size",
+			"label":"Size",
+			"dataType":"INTEGER",
+			"notNull":true,
+			"dataSetType":"STATIC",
+			"dataSetValues":[{"text":"Small","value":1},{"text":"Medium","value":2},{"text":"Large","value":3}]
+		},
+		{
+			"name": "recordCreator",
+			"fieldType":"CREATOR"
+		},
+		{
+			"name": "recordCreateTime",
+			"fieldType":"CREATETIME"
+		},
+		{
+			"name": "recordUpdator",
+			"fieldType":"UPDATOR"
+		},
+		{
+			"name": "recordUpdateTime",
+			"fieldType":"UPDATETIME"
+		},
+		{
+			"name": "recordVersion",
+			"fieldType":"RECORDVERSION"
+		}
+	],
+"fieldGroups": {
+    }
+}

@@ -1,0 +1,227 @@
+{
+"name" : "user",
+"tableName" : "AppUsers",
+"columnPrefix" : "AU",
+"desc" : "User",
+"fields" : [
+		{
+			"name": "id",
+			"fieldType":"PRIMARY",
+			"autoNum":true
+		},
+		{
+			"name": "domain",
+			"label": "Entity Code",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 30,
+			"conversion" : ["toUpper"]
+		},
+		{
+			"name": "loginId",
+			"label": "Login Id",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 30,
+			"conversion" : ["toUpper"]
+		},
+		{
+			"name": "password1",
+			"label": "Password",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 100
+		},
+		{
+			"name": "passwordUpdatedAt1",
+			"label": "Password Updated At",
+			"dataType":"DATETIME",
+		},
+		{
+			"name": "forcePasswordChange",
+			"label": "Force Change Password",
+			"dataType":"STRING",
+			"maxLength": 1,
+			"dataSetType":"ENUM",
+			"dataSetValues":"com.xlx.commonn.CommonAppConstants.YesNo",
+		},
+		{
+			"name": "status",
+			"label": "Status",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 1,
+			"dataSetType":"ENUM",
+			"dataSetValues":"Status",
+		},
+		{
+			"name": "reason",
+			"label": "Reason",
+			"dataType":"STRING",
+			"maxLength": 100,
+		},
+		{
+			"name": "failedLoginCount",
+			"dataType": "INTEGER"
+		},
+		{
+			"name": "type",
+			"label": "User Type",
+			"dataType":"INTEGER",
+			"notNull":true,
+			"dataSetType":"STATIC",
+			"dataSetValues":[{"text":"Admin", "value":1},{"text":"User", "value":2}],
+		},
+		{
+			"ref": "com/xlx/samplen/config/Name.json"
+		},
+		{
+			"name": "telephone",
+			"label": "Telephone",
+			"dataType":"STRING",
+			"maxLength": 30,
+			"pattern": "PATTERN_PHONE"
+		},
+		{
+			"name": "mobile",
+			"label": "Mobile",
+			"dataType":"STRING",
+			"maxLength": 30,
+			"notNull": true,
+			"pattern": "PATTERN_MOBILE",
+			"patternMessage":"Please ensure the mobile number is valid.E.g. 9878787654, 91 9878787654, +91 9878787654"
+		},
+		{
+			"name": "email",
+			"label": "Email",
+			"dataType":"STRING",
+			"maxLength": 50,
+			"notNull": true,
+			"pattern": "PATTERN_EMAIL",
+			"patternMessage":"Please ensure the email id is valid.E.g. AmitM@gmail.com"
+		},
+		{
+			"name": "securitySettings",
+			"dataType":"STRING",
+			"maxLength": 250,
+			"nonJson": true
+		},
+		{
+			"name": "secretQuestions",
+			"label": "Questions For 2FA",
+			"dataType":"STRING",
+			"maxLength": 10,
+			"dataSetType":"REFCODE",
+			"dataSetValues":"SECURITY_QUESTION",
+			"allowMultiple": true,
+			"minItems":1,
+			"nonDatabase": true
+		},
+		{
+			"name": "secretAnswers",
+			"label": "Answers For 2FA",
+			"dataType":"STRING",
+			"maxLength": 30,
+			"allowMultiple": true,
+			"minItems":1,
+			"nonDatabase": true
+		},
+		{
+			"name": "secretText",
+			"label": "Verification Text",
+			"dataType":"STRING",
+			"maxLength": 50,
+			"nonDatabase": true
+		},
+		{
+			"name": "secretImage",
+			"label": "Verification Image",
+			"dataType":"STRING",
+			"maxLength": 50,
+			"nonDatabase": true
+		},
+		{
+			"name": "otpEmail",
+			"label": "Email Id for OTP",
+			"dataType":"STRING",
+			"maxLength": 50,
+			"pattern": "PATTERN_EMAIL",
+			"nonDatabase": true
+		},
+		{
+			"name": "otpMobile",
+			"label": "Mobile Number for OTP",
+			"dataType":"STRING",
+			"maxLength": 20,
+			"pattern": "PATTERN_MOBILE",
+			"nonDatabase": true
+		},
+		{
+			"name": "rsaTokenKey",
+			"label": "RSA Token Key",
+			"dataType":"STRING",
+			"maxLength": 20,
+			"nonDatabase": true
+		},
+		{
+			"name": "rmIdList",
+			"label": "Roles",
+			"dataType":"INTEGER",
+			"allowMultiple": true,
+			"nonDatabase": true,
+			"dataSetType":"RESOURCE",
+			"dataSetValues":"user/roles"
+		},
+		{
+			"name": "rmIds",
+			"dataType":"STRING",
+			"maxLength": 1000,
+			"nonJson": true
+		},
+		{
+			"name": "recordCreator",
+			"fieldType":"CREATOR"
+		},
+		{
+			"name": "recordCreateTime",
+			"fieldType":"CREATETIME"
+		},
+		{
+			"name": "recordUpdator",
+			"fieldType":"UPDATOR"
+		},
+		{
+			"name": "recordUpdateTime",
+			"fieldType":"UPDATETIME"
+		},
+		{
+			"name": "recordVersion",
+			"fieldType":"RECORDVERSION"
+		},
+		{
+			"name":"name",
+			"dataType":"STRING",
+			"nonDatabase": true
+		}
+	],
+"fieldGroups": {
+         "insert": [
+			"domain", "loginId", "password1", "forcePasswordChange", "status", "reason", "type", "salutation", "firstName", "middleName", "lastName", "telephone", "mobile", "email", "altEmail", "enable2FA", "rmIdList", "rmIds", "checkers"
+        ],
+        "update": [
+			"id","password1", "passwordUpdatedAt1", "forcePasswordChange", "status", "reason", "salutation", "firstName", "middleName", "lastName", "telephone", "mobile", "email", "altEmail", "enable2FA", "rmIdList", "rmIds", "checkers","recordVersion"
+        ],
+        "security": [
+            "id","enable2FA","secretQuestions","secretAnswers","secretText","secretImage","securitySettings","recordVersion"
+        ],
+        "password": [
+            "id","password1", "passwordUpdatedAt1", "forcePasswordChange","recordVersion"
+        ],
+        "status": [
+            "id","status", "reason","recordVersion"
+        ],
+		"updateScreen" : [
+			"id", "password1", "forcePasswordChange", "status", "reason", "salutation", "firstName", "middleName", "lastName", "telephone", "mobile", "email", "altEmail", "rmIdList", "recordVersion", "checkers"
+		]		
+    }
+}

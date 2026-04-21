@@ -1,0 +1,58 @@
+{
+"name" : "contactPerson",
+"desc" : "ContactPersons",
+"fields" : [
+		{
+			"ref": "com/xlx/samplen/config/Name.json"
+		},
+		{
+			"name": "email",
+			"label": "Email",
+			"dataType":"STRING",
+			"maxLength": 170,
+			"nonJson":true,
+			"jsonField":"emailList",
+			"notNull": true
+		},
+		{
+			"name": "emailList",
+			"label": "Email",
+			"dataType":"STRING",
+			"maxLength": 50,
+			"notNull": true,
+			"nonDatabase":true,
+			"databaseField":"email",
+			"allowMultiple": true,
+			"maxItems":3,
+			"pattern": "PATTERN_EMAIL",
+			"patternMessage":"Please ensure the email id is valid.E.g. AmitM@gmail.com"
+		},
+		{
+			"name": "mobile",
+			"label": "Mobile",
+			"dataType":"STRING",
+			"maxLength": 50,
+			"nonJson":true,
+			"jsonField":"mobileList",
+			"notNull": true
+		},
+		{
+			"name": "mobileList",
+			"label": "Mobile",
+			"dataType":"STRING",
+			"maxLength": 30,
+			"notNull": true,
+			"nonDatabase":true,
+			"databaseField":"mobile",
+			"allowMultiple": true,
+			"maxItems":3
+		},
+		{
+			"name": "telephone",
+			"label": "Telephone",
+			"dataType":"STRING",
+			"maxLength": 30,
+			"pattern": "PATTERN_PHONE"
+		}
+	]
+}

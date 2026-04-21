@@ -1,0 +1,21 @@
+{
+"subject":"OTP for activity on Platform",
+"body":"
+{{{header}}}
+
+<br>
+<br>
+Dear User, 
+<br>
+<br>
+OTP to perform the activity on platform is {{otp}}. It is valid only for {{validity}} minutes.
+<br>
+<br>
+<b>This is a system generated email, do not reply to this email id.</b>
+
+<br>
+{{{footer}}}
+",
+"mimeType":"text/html",
+"attachments":[{"path":"{{logoImg}}","cid":"logoImg"}]
+}

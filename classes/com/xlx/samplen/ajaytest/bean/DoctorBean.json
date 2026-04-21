@@ -1,0 +1,55 @@
+{
+"name" : "doctor"
+,"tableName" : "Doctor"
+,"columnPrefix" : "DR"
+,"desc" : "Dr's"
+,"fields" : [
+		{
+			"name":"id"
+			,"fieldType":"PRIMARY"
+			,"autoNum":true
+		}	
+		,{
+			"name":"fname"
+			,"label":"First Name"
+			,"dataType":"STRING"
+			,"maxLength":20
+		}
+		,{
+			"name":"sname"
+			,"label":"Last Name"
+			,"dataType":"STRING"
+			,"maxLength":20
+		}
+		,{
+			"name":"gender"
+			,"label":"Gender"
+			,"dataType":"STRING"
+			,"maxLength": 6
+			,"dataSetType":"STATIC"
+			,"dataSetValues":["M","F"]
+		}
+		,{
+			"name":"age"
+			,"label":"Age"
+			,"dataType":"INTEGER"
+			,"minValue":1
+			,"maxValue":100
+		}
+		,{
+			"name":"dob"
+			,"label":"D.O.B."
+			,"dataType":"DATE"
+		}
+		,{
+			"name":"salary"
+			,"label":"Salary"
+			,"dataType":"DECIMAL"
+			,"integerLength":8
+			,"decimalLength":2
+		}
+	]
+,"fieldGroups": {
+		"insert":["id","fname","sname","gender","age","salary","dob"]
+    }
+}

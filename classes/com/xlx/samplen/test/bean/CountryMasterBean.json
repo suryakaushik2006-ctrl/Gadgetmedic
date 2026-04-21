@@ -1,0 +1,69 @@
+{
+"name" : "country",
+"tableName" : "CountryMaster",
+"columnPrefix" : "CM",
+"desc" : "Countries",
+"fields" : [
+		{
+			"name": "code",
+			"dataType": "STRING",
+			"notNull":true,
+			"maxLength":10,
+			"fieldType":"PRIMARY",
+			"conversion" : ["toUpper"]
+		},
+		{
+			"name": "name",
+			"label": "Name",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 50,
+			"conversion" : ["toUpper"],
+			"wildCard":"CONTAINS"
+		},
+		{
+			"name": "independenceDate",
+			"label": "Date Of Independence",
+			"dataType":"DATE"
+		},
+		{
+			"name":"economyStatus",
+			"label":"Economy Status",
+			"dataType":"INTEGER",
+			"notNull":true,
+			"dataSetType":"STATIC",
+			"dataSetValues":[{"text":"Developed","value":1},{"text":"Developing","value":2},{"text":"Poor","value":3}]
+		},
+		{
+			"name": "recordCreator",
+			"fieldType":"CREATOR"
+		},
+		{
+			"name": "recordCreateTime",
+			"fieldType":"CREATETIME"
+		},
+		{
+			"name": "recordUpdator",
+			"fieldType":"UPDATOR"
+		},
+		{
+			"name": "recordUpdateTime",
+			"fieldType":"UPDATETIME"
+		},
+		{
+			"name": "recordVersion",
+			"fieldType":"RECORDVERSION"
+		},
+		{
+			"name":"stateList",
+			"label":"States",
+			"dataType":"OBJECT",
+			"objectClass":"com.xlx.samplen.test.bean.CountryStateBean",
+			"nonDatabase":true,
+			"allowMultiple":true
+		}
+	],
+"fieldGroups": {
+		"upload":["code","name","independenceDate","economyStatus"]
+    }
+}

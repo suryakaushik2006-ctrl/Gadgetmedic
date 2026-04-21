@@ -1,0 +1,301 @@
+{
+    "structures": {
+        "structtest": [
+            {
+                "name": "strstringfield",
+                "desc": "strstringfield",
+                "dataType": 1
+            },
+            {
+                "name": "strlongfield",
+                "desc": "strlongfield",
+                "dataType": 2
+            },
+            {
+                "name": "strdoublefield",
+                "desc": "strdoublefield",
+                "dataType": 3
+            },
+            {
+                "name": "strdatetimefield",
+                "desc": "strdatetimefield",
+                "dataType": 4
+            },
+            {
+                "name": "strdatefield",
+                "desc": "strdatefield",
+                "dataType": 5
+            },
+            {
+                "name": "strtimefield",
+                "desc": "strtimefield",
+                "dataType": 6
+            },
+            {
+                "name": "strbooleanfield",
+                "desc": "strbooleanfield",
+                "dataType": 7
+            }
+        ]
+    },
+    "configs": {
+        "complex": {
+            "map": {
+                "structstructfield": {
+                    "desc": "structstructfield",
+                    "flags": 2,
+                    "structure": "structtest",
+                    "values": {
+                        "key1": {
+                            "strdatefield": 1606761000000,
+                            "strdatetimefield": 1606823299000,
+                            "strbooleanfield": true,
+                            "strtimefield": 62299000,
+                            "strdoublefield": 1234.56,
+                            "strstringfield": "teststring",
+                            "strlongfield": 987
+                        },
+                        "key2": {
+                            "strdatefield": 1606761000000,
+                            "strdatetimefield": 1606823299000,
+                            "strbooleanfield": true,
+                            "strtimefield": 62299000,
+                            "strdoublefield": 1234.56,
+                            "strstringfield": "teststring",
+                            "strlongfield": 987
+                        }
+                    }
+                },
+                "structbooleanfield": {
+                    "desc": "structbooleanfield",
+                    "flags": 2,
+                    "dataType": 7,
+                    "values": {
+                        "key1": true,
+                        "key2": true
+                    }
+                },
+                "structtimefield": {
+                    "desc": "structtimefield",
+                    "flags": 2,
+                    "dataType": 6,
+                    "values": {
+                        "key1": 65961000,
+                        "key2": 65961000
+                    }
+                },
+                "structdatefield": {
+                    "desc": "structdatefield",
+                    "flags": 2,
+                    "dataType": 5,
+                    "values": {
+                        "key1": 1606761000000,
+                        "key2": 1606761000000
+                    }
+                },
+                "structdatetimefield": {
+                    "desc": "structdatetimefield",
+                    "flags": 2,
+                    "dataType": 4,
+                    "values": {
+                        "key1": 1606826961000,
+                        "key2": 1606826961000
+                    }
+                },
+                "structdoublefield": {
+                    "desc": "structdoublefield",
+                    "flags": 2,
+                    "dataType": 3,
+                    "values": {
+                        "key1": 1234.56,
+                        "key2": 1234.56
+                    }
+                },
+                "structlongfield": {
+                    "desc": "structlongfield",
+                    "flags": 2,
+                    "dataType": 2,
+                    "values": {
+                        "key1": 987,
+                        "key2": 987
+                    }
+                },
+                "structstringfield": {
+                    "desc": "structstringfield",
+                    "flags": 2,
+                    "dataType": 1,
+                    "values": {
+                        "key1": "teststring",
+                        "key2": "teststring"
+                    }
+                }
+            },
+            "list": {
+                "liststructfield": {
+                    "desc": "liststructfield",
+                    "flags": 1,
+                    "structure": "structtest",
+                    "values": [
+                        {
+                            "strdatefield": 1606761000000,
+                            "strdatetimefield": 1606823299000,
+                            "strbooleanfield": true,
+                            "strtimefield": 62299000,
+                            "strdoublefield": 1234.56,
+                            "strstringfield": "teststring",
+                            "strlongfield": 987
+                        },
+                        {
+                            "strdatefield": 1606761000000,
+                            "strdatetimefield": 1606823299000,
+                            "strbooleanfield": true,
+                            "strtimefield": 62299000,
+                            "strdoublefield": 1234.56,
+                            "strstringfield": "teststring",
+                            "strlongfield": 987
+                        }
+                    ]
+                },
+                "listbooleanfield": {
+                    "desc": "listbooleanfield",
+                    "flags": 1,
+                    "dataType": 7,
+                    "values": [
+                        true,
+                        true
+                    ]
+                },
+                "listtimefield": {
+                    "desc": "listtimefield",
+                    "flags": 1,
+                    "dataType": 6,
+                    "values": [
+                        65961000,
+                        65961000
+                    ]
+                },
+                "listdatefield": {
+                    "desc": "listdatefield",
+                    "flags": 1,
+                    "dataType": 5,
+                    "values": [
+                        1606761000000,
+                        1606761000000
+                    ]
+                },
+                "listdatetimefield": {
+                    "desc": "listdatetimefield",
+                    "flags": 1,
+                    "dataType": 4,
+                    "values": [
+                        1606826961000,
+                        1606826961000
+                    ]
+                },
+                "listdoublefield": {
+                    "desc": "listdoublefield",
+                    "flags": 1,
+                    "dataType": 3,
+                    "values": [
+                        1234.56,
+                        1234.56
+                    ]
+                },
+                "listlongfield": {
+                    "desc": "listlongfield",
+                    "flags": 1,
+                    "dataType": 2,
+                    "values": [
+                        987,
+                        987
+                    ]
+                },
+                "liststringfield": {
+                    "desc": "liststringfield",
+                    "flags": 1,
+                    "dataType": 1,
+                    "values": [
+                        "teststring",
+                        "teststring"
+                    ]
+                }
+            }
+        },
+        "simple": {
+            "scalar": {
+                "structfield": {
+                    "desc": "structfield",
+                    "flags": 0,
+                    "structure": "structtest",
+                    "values": [
+                        {
+                            "strdatefield": 1606761000000,
+                            "strdatetimefield": 1606823299000,
+                            "strbooleanfield": true,
+                            "strtimefield": 62299000,
+                            "strdoublefield": 1234.56,
+                            "strstringfield": "teststring",
+                            "strlongfield": 987
+                        }
+                    ]
+                },
+                "booleanfield": {
+                    "desc": "booleanfield",
+                    "flags": 0,
+                    "dataType": 7,
+                    "values": [
+                        true
+                    ]
+                },
+                "timefield": {
+                    "desc": "timefield",
+                    "flags": 0,
+                    "dataType": 6,
+                    "values": [
+                        65961000
+                    ]
+                },
+                "datefield": {
+                    "desc": "datefield",
+                    "flags": 0,
+                    "dataType": 5,
+                    "values": [
+                        1606761000000
+                    ]
+                },
+                "datetimefield": {
+                    "desc": "datetimefield",
+                    "flags": 0,
+                    "dataType": 4,
+                    "values": [
+                        1606826961000
+                    ]
+                },
+                "doublefield": {
+                    "desc": "doublefield",
+                    "flags": 0,
+                    "dataType": 3,
+                    "values": [
+                        1234.56
+                    ]
+                },
+                "longfield": {
+                    "desc": "longfield",
+                    "flags": 0,
+                    "dataType": 2,
+                    "values": [
+                        987
+                    ]
+                },
+                "stringfield": {
+                    "desc": "stringfield",
+                    "flags": 0,
+                    "dataType": 1,
+                    "values": [
+                        "teststring"
+                    ]
+                }
+            }
+        }
+    }
+}

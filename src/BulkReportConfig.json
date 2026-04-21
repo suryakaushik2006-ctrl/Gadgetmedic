@@ -1,0 +1,15 @@
+{
+	"name":"bulktest",
+	"emailIds":["abc@pppp.com","abc2@pppp.com"],
+	"emailTemplate":"BulkReportEmail.json",
+	"reports":[
+		{
+			"id":"country",
+			"filter":{}
+		},
+		{
+			"id":"person",
+			"filter":{}
+		}
+	]
+}

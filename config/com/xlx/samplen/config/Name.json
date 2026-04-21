@@ -1,0 +1,37 @@
+{
+"name" : "name",
+"desc" : "Names",
+"fields" : [
+		{
+			"name": "salutation",
+			"label": "Salutation",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 10,
+			"dataSetType":"REFCODE",
+			"dataSetValues":"SALUTATION"
+		},
+		{
+			"name": "firstName",
+			"label": "First Name",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 50,
+			"wildCard":"CONTAINS"
+		},
+		{
+			"name": "middleName",
+			"label": "Middle Name",
+			"dataType":"STRING",
+			"maxLength": 30,
+			"wildCard":"CONTAINS"
+		},
+		{
+			"name": "lastName",
+			"label": "Last Name",
+			"dataType":"STRING",
+			"maxLength": 30,
+			"wildCard":"CONTAINS"
+		}
+	]
+}

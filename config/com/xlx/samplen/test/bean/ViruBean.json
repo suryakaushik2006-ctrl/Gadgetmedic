@@ -1,0 +1,80 @@
+{
+"name" : "viru",
+"tableName" : "viru",
+"columnPrefix" : "V_",
+"desc" : "Viraj Ka JSON hai bhai",
+"fields" : [
+		{
+			"name": "id",
+			"fieldType":"PRIMARY",
+			"autoNum":true
+		},
+		{
+			"name": "firstName",
+			"label": "First Name",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 50,
+			"wildCard":"CONTAINS"
+		},
+		{
+			"name": "lastName",
+			"label": "Last Name",
+			"dataType":"STRING",
+			"maxLength": 30,
+			"wildCard":"CONTAINS"
+		},
+		{
+			"name": "gender",
+			"label":"Gender",
+			"dataType": "STRING",
+			"maxLength": 1,
+			"dataSetType":"STATIC",
+			"dataSetValues":["M","F"]
+		},
+		{
+			"name": "age",
+			"label" : "Age",
+			"dataType": "INTEGER",
+			"notNull":true,
+			"minValue":1,
+			"maxValue":150
+		},
+		{
+			"name":"salary",
+			"label": "Salary",
+			"dataType":"DECIMAL",
+			"decimalLength":2,
+			"integerLength":5,
+			"minValue":0,
+			"notNull": true
+		},
+		{
+			"name": "dateOfBirth",
+			"label": "Date of Birth",
+			"dataType":"DATE"
+		},
+		{
+			"name": "mobile",
+			"label": "Mobile",
+			"dataType":"STRING",
+			"maxLength": 30,
+			"notNull": true,
+			"pattern": "PATTERN_MOBILE",
+			"patternMessage":"Please ensure the mobile number is valid.E.g. 9878787654, 91 9878787654, +91 9878787654"
+		},
+		{
+			"name":"favSport",
+			"label":"Favourite Sport",
+			"dataType":"STRING",
+			"maxLength":1,
+			"notNull":true,
+			"dataSetType":"STATIC",
+			"dataSetValues":[{"text":"Cricket", "value":"C"}, {"text":"Foot Ball", "value":"F"}]
+		}
+
+	],
+"fieldGroups": {
+		"update": ["id","firstName","lastName","gender","age","salary","dateOfBirth","mobile","favSport"]
+    }
+}

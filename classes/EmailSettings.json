@@ -1,0 +1,44 @@
+{
+	"fromEmail":"111donotreply@bhanucommerce.com",
+	"fromName":"111BCOC",
+	"login":"111info@bhanucommerce.com",
+	"password":"111sXJznjJS",
+	"fileSource":"file",
+	"smtpSettings" : 
+	{
+		"mail.smtp.host":"127.0.0.1",
+		"mail.smtp.port":"25",
+		"mail.smtp.auth":"false",
+		"mail.smtp.starttls.enable":"false"
+	},
+	"commonData" : 
+	{
+		"logoImg":"D:/app/samplen/webapp/images/logo.png",
+		"baseUrl":"http://localhost/samplen",
+		"header":"
+<center>
+<div style='width:600px;font: 10px Verdana, Geneva, sans-serif normal;color:gray;'>
+<div style='border:1px solid #dedede;border-radius:5px;padding:15px'>
+<table border=0 cellspacing=0 cellpadding=0 width=100% style='font-size: 14px;'>
+<tr><td style='text-align:right'><img src='cid:logoImg' style='border:0px;width:109px;height:50px' /><hr></td></tr>
+<tr><td style='text-align:left'>
+<br>
+		",
+		"footer":"
+</td></tr><tr><td style='text-align:left'>
+<br><br>
+Thanks,<br>
+Admin Support Team<br>
+XLX<br>
+<br>
+For any clarification or queries, please write to info@excellextech.com
+</td></tr>
+</table>
+</div>
+<div style='text-align:center;padding:10px;'>&copy; XLX</div>
+</div>
+</center>	
+		"
+	}
+	
+}

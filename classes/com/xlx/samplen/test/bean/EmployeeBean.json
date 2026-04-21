@@ -1,0 +1,92 @@
+{
+"name" : "employee",
+"tableName" : "Employee",
+"columnPrefix" : "EMP",
+"desc" : "Employee",
+"fields" : [
+		{
+			"name": "id",
+			"fieldType":"PRIMARY",
+			"autoNum":true
+
+		},
+		{
+			"name": "firstName",
+			"label": "First Name",
+			"dataType": "STRING",
+			"notNull": true,
+			"maxLength": 10
+		},
+		{
+			"name": "middleName",
+			"label": "Middle Name",
+			"dataType": "STRING",
+			"maxLength": 10
+		},
+		{
+			"name": "lastName",
+			"label": "Last Name",
+			"dataType": "STRING",
+			"maxLength": 10
+		},
+		{
+			"name": "emailId",
+			"label": "Email",
+			"dataType":"STRING",
+			"notNull": true,
+			"maxLength": 50
+		},
+		{
+			"name": "panNumber",
+			"label": "PanCard",
+			"dataType":"STRING",
+			"notNull": true,
+			"maxLength": 10
+		},
+		{
+			"name": "education",
+			"label" : "Education",
+			"dataType": "STRING",
+			"notNull":true,
+			"dataSetType":"ENUM",
+			"dataSetValues":"com.xlx.samplen.AppConstants.EducationStatus",
+			"maxLength": 1
+		},
+		{
+			"name": "dateOfBirth",
+			"label": "Date of Birth",
+			"dataType":"DATE"
+		},
+		{
+			"name": "recordCreator",
+			"fieldType":"CREATOR"
+		},
+		{
+			"name": "recordCreateTime",
+			"fieldType":"CREATETIME"
+		},
+		{
+			"name": "recordUpdator",
+			"fieldType":"UPDATOR"
+		},
+		{
+			"name": "recordUpdateTime",
+			"fieldType":"UPDATETIME"
+		},
+		{
+			"name": "recordVersion",
+			"fieldType":"RECORDVERSION"
+		}
+	],
+	"fieldGroups": 
+	{
+		"insert":["id","firstName","middleName","lastName","emailId","panNumber","education","dateOfBirth"]
+		,"upload":["firstName","middleName","lastName","emailId","panNumber","education","dateOfBirth"]
+    	,"update":["id","firstName","middleName","lastName","emailId","panNumber","education","dateOfBirth","recordUpdator","recordUpdateTime","recordVersion"]
+    }
+}
+		
+		
+			
+			
+

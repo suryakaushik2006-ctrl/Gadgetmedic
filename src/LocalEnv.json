@@ -1,0 +1,32 @@
+{
+	"baseUploadFolder":"D:\\app\\samplen\\uploads",
+	"batchTaskWhiteList":["TSK1","TSK2"],
+	"autoFileLoadWhiteList":["location"],
+	"batchTaskLogFolder":"D:\\app\\samplen\\batchtasklog",
+	"serverFileBaseFolder":"D:\\app\\samplen\\samplefiles",
+	"locationFileRemoteServer" : {
+		"protocol":"FTP",
+		"host":"127.0.0.1",
+		"port":21,
+		"login":"admin",
+		"password":"admin",
+		"proxyHost1":"192.168.1.2",
+		"proxyPort1":8080,
+		"proxyLogin1":"test1",
+		"proxyPassword1":"abc@123"
+	},
+	"locationFileRemoteServerSftp" : {
+		"protocol":"SFTP",
+		"host":"127.0.0.1",
+		"port":22,
+		"login":"admin",
+		"password1":"admin",
+		"privateKeyFile":"D:\\Softwares\\RebexTinySftpServerBin-1.0.6\\test.ppk",
+		"privateKeyPassword":null,
+		"proxyHost1":"192.168.1.2",
+		"proxyPort1":8080,
+		"proxyLogin1":"test1",
+		"proxyPassword1":"abc@123"
+	}
+	
+}

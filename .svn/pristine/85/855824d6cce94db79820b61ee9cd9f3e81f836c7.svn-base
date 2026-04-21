@@ -1,0 +1,10 @@
+{
+	"smsUrl":"http://www.smsjust.com/blank/sms/user/urlsms.php?username=test&pass=test123&senderid=id001&msgtype=TXT&response=Y",
+	"paramMobile" : "dest_mobileno",
+	"paramMessage" : "message",
+	"commonData" : 
+	{
+		
+	}
+	
+}

@@ -1,0 +1,113 @@
+{
+    "childItems": [
+        {
+            "action": "home",
+            "attributes": {
+                "icon": "fa-home"
+            },
+            "label": "Home"
+        },
+        {
+            "attributes": {
+                "icon": "fa-angle-double-right"
+            },
+            "label": "Masters",
+            "childItems": [
+                {
+                    "secKey": "user-view",
+                    "action": "user",
+                    "attributes": {
+                        "icon": "fa-dashboard"
+                    },
+                    "label": "Users"
+                },
+                {
+                    "action": "batchtask",
+                    "attributes": {
+                        "icon": "fa-dashboard"
+                    },
+                    "label": "Batch Tasks"
+                }
+            ]
+        },
+        {
+            "attributes": {
+                "icon": "fa-angle-double-right"
+            },
+            "label": "Settings",
+            "childItems": [
+                {
+                    "secKey": "refcodevalue-view",
+                    "action": "refcodevalue",
+                    "attributes": {
+                        "icon": "fa-dashboard"
+                    },
+                    "label": "Ref Codes"
+                },
+                {
+                    "secKey": "registry-view",
+                    "action": "newregistry",
+                    "attributes": {
+                        "icon": "fa-dashboard"
+                    },
+                    "label": "Registry"
+                },
+                {
+                    "secKey": "loginsession-view",
+                    "action": "loginsession",
+                    "attributes": {
+                        "icon": "fa-dashboard"
+                    },
+                    "label": "Login Sessions"
+                }
+            ]
+        },
+        {
+            "attributes": {
+                "icon": "fa-angle-double-right"
+            },
+            "label": "Test",
+            "childItems": [
+                {
+                    "secKey": "location-view",
+                    "action": "location",
+                    "attributes": {
+                        "icon": "fa-dashboard"
+                    },
+                    "label": "Locations"
+                },
+                {
+                    "secKey": "person-view",
+                    "action": "person",
+                    "attributes": {
+                        "icon": "fa-dashboard"
+                    },
+                    "label": "Persons"
+                },
+                {
+                    "secKey": "country-view",
+                    "action": "country",
+                    "attributes": {
+                        "icon": "fa-dashboard"
+                    },
+                    "label": "Countries"
+                }
+            ]
+        },
+        {
+            "attributes": {
+                "icon": "fa-angle-double-right"
+            },
+            "label": "Reports",
+            "childItems": [
+                {
+                    "action": "rpttl?id=country",
+                    "attributes": {
+                        "icon": "fa-dashboard"
+                    },
+                    "label": "Country Report"
+                }
+            ]
+        }
+    ]
+}

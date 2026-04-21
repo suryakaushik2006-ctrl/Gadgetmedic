@@ -1,0 +1,66 @@
+{
+"name" : "personhobby",
+"tableName" : "PersonHobbies",
+"columnPrefix" : "PH",
+"desc" : "Person Hobbies",
+"fields" : [
+		{
+			"name": "id",
+			"fieldType":"PRIMARY",
+			"autoNum":true
+		},
+		{
+			"name": "perId",
+			"dataType": "INTEGER",
+			"notNull": true
+		},
+		{
+			"name": "startDate",
+			"label": "Start Date",
+			"dataType":"DATE",
+			"notNull":true
+		},
+		{
+			"name": "endDate",
+			"label": "End Date",
+			"dataType":"DATE"
+		},
+		{
+			"name": "desc",
+			"dataType":"STRING",
+			"maxLength":500,
+			"notNull":true
+		},
+		{
+			"name":"document",
+			"label":"Document",
+			"dataType":"STRING",
+			"notNull":false,
+			"maxLength": 100
+		},
+		{
+			"name": "recordCreator",
+			"fieldType":"CREATOR"
+		},
+		{
+			"name": "recordCreateTime",
+			"fieldType":"CREATETIME"
+		},
+		{
+			"name": "recordUpdator",
+			"fieldType":"UPDATOR"
+		},
+		{
+			"name": "recordUpdateTime",
+			"fieldType":"UPDATETIME"
+		},
+		{
+			"name": "recordVersion",
+			"fieldType":"RECORDVERSION"
+		}
+	],
+"fieldGroups": {
+		"insert":["startDate","endDate","desc","document"],
+		"update":["id","startDate","endDate","desc","document","recordUpdator","recordUpdateTime","recordVersion"]
+    }
+}

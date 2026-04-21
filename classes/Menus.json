@@ -1,0 +1,119 @@
+{
+    "childItems": [
+        {
+            "label":"Home"
+            ,"action":"home"
+            ,"attributes": {"icon":"fa-home"}
+        }
+        ,{
+            "label":"Masters"
+            ,"attributes": {"icon":"fa-angle-double-right"}
+            
+            ,"childItems": [
+                {
+                    "label":"Users"
+                    ,"action":"user"
+                    ,"secKey":"user-view"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                },
+                {
+                    "label":"Batch Tasks"
+                    ,"action":"batchtask"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                }
+            ]
+        }
+        ,{
+            "label":"Settings"
+            ,"attributes": {"icon":"fa-angle-double-right"}
+            
+            ,"childItems": [
+                {
+                    "label":"Ref Codes"
+                    ,"action":"refcodevalue"
+                    ,"secKey":"refcodevalue-view"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                }
+                ,{
+                    "label":"Registry"
+                    ,"action":"newregistry"
+                    ,"secKey":"registry-view"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                }
+                ,{
+                    "label":"Login Sessions"
+                    ,"action":"loginsession"
+                    ,"secKey":"loginsession-view"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                }
+            ]
+        }
+        ,{
+            "label":"Reports"
+            ,"attributes": {"icon":"fa-angle-double-right"}
+            
+            ,"childItems": [
+                {
+                    "label":"Country Report"
+                    ,"action":"rpttl?id=country"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                }
+            ]
+        }
+        ,{
+            "label":"Test"
+            ,"attributes": {"icon":"fa-angle-double-right"}
+            
+            ,"childItems": [
+                {
+                    "label":"Locations"
+                    ,"action":"location"
+                    ,"secKey":"location-view"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                }
+                ,{
+                    "label":"Persons"
+                    ,"action":"person"
+                    ,"secKey":"person-view"
+                    ,"attributes": { "icon":"fa-dashboard"}
+                }
+                ,{
+                    "label":"Countries"
+                    ,"action":"country"
+                    ,"secKey":"country-view"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                }
+                ,{
+                    "label":"Employee"
+                    ,"action":"employee"
+                    ,"secKey":"employee-view"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                },{
+                    "label":"Viru's Json"
+                    ,"action":"viru"
+                    ,"secKey":"viru-view"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                }
+            ]
+        }
+        ,{
+            "label":"My Testing"
+            ,"attributes": {"icon":"fa-angle-double-right"}
+            
+            ,"childItems": [
+                {
+                    "label":"Tester"
+                    ,"action":"tester"
+                    ,"secKey":"tester-view"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                }
+                ,{
+                    "label":"Doctor"
+                    ,"action":"doctor"
+                    ,"secKey":"doctor-view"
+                    ,"attributes": {"icon":"fa-dashboard"}
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,71 @@
+{
+"name" : "location",
+"tableName" : "Locations",
+"columnPrefix" : "LOC",
+"desc" : "Locations",
+"fields" : [
+		{
+			"name": "code",
+			"dataType": "STRING",
+			"notNull":true,
+			"maxLength":10,
+			"fieldType":"PRIMARY",
+			"conversion" : ["toUpper"]
+		},
+		{
+			"name": "name",
+			"label": "Name",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 50,
+			"conversion" : ["toUpper"],
+			"wildCard":"CONTAINS"
+		},
+		{
+			"name": "city",
+			"label": "City",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 50,
+			"dataSetType": "REFLIST",
+			"dataSetValues": "CITIES"
+		},
+		{
+			"name":"document",
+			"label":"Document",
+			"dataType":"STRING",
+			"notNull":false,
+			"maxLength": 100
+		},
+		{
+			"name": "recordCreator",
+			"fieldType":"CREATOR"
+		},
+		{
+			"name": "recordCreateTime",
+			"fieldType":"CREATETIME"
+		},
+		{
+			"name": "recordUpdator",
+			"fieldType":"UPDATOR"
+		},
+		{
+			"name": "recordUpdateTime",
+			"fieldType":"UPDATETIME"
+		},
+		{
+			"name": "recordVersion",
+			"fieldType":"RECORDVERSION"
+		},
+		{
+			"name": "testUpload",
+			"label": "Upload Test",
+			"dataType":"STRING",
+			"maxLength": 100,
+			"nonDatabase": true
+		}
+	],
+"fieldGroups": {
+		"test":["code","name","city","recordCreator","recordCreateTime","recordUpdator","recordUpdateTime","recordVersion"]
+    }
+}

@@ -1,0 +1,125 @@
+{
+"name" : "testdaobean1",
+"tableName" : "TestDao1",
+"columnPrefix" : "TD1",
+"desc" : "",
+"fields" : [
+		{
+			"name": "pk1",
+			"dataType": "STRING",
+			"notNull":true,
+			"maxLength":10,
+			"fieldType":"PRIMARY",
+			"conversion" : ["toUpper"]
+		},
+		{
+			"name": "pk2",
+			"dataType": "STRING",
+			"notNull":true,
+			"maxLength":10,
+			"fieldType":"PRIMARY",
+			"conversion" : ["toUpper"]
+		},
+		{
+			"name": "strColumn",
+			"label": "String Column",
+			"dataType":"STRING",
+			"notNull":true,
+			"maxLength": 50,
+			"wildCard":"CONTAINS"
+		},
+		{
+			"name": "strColumnOpt",
+			"label": "String Column Optional",
+			"dataType":"STRING",
+			"maxLength": 50,
+			"wildCard":"CONTAINS"
+		},
+		{
+			"name": "intColumn",
+			"label": "Integer Column",
+			"dataType":"INTEGER",
+			"notNull":true
+		},
+		{
+			"name": "intColumnOpt",
+			"label": "Integer Column Optional",
+			"dataType":"INTEGER"
+		},
+		{
+			"name": "decColumn",
+			"label": "Decimal Column",
+			"dataType":"DECIMAL",
+			"integerLength":10,
+			"decimalLength":2,
+			"notNull":true
+		},
+		{
+			"name": "decColumnOpt",
+			"label": "Decimal Column Optional",
+			"dataType":"DECIMAL",
+			"integerLength":10,
+			"decimalLength":2
+		},
+		{
+			"name": "dateColumn",
+			"label": "Date Column",
+			"dataType":"DATE",
+			"notNull":true
+		},
+		{
+			"name": "dateColumnOpt",
+			"label": "Date Column Optional",
+			"dataType":"DATE"
+		},
+		{
+			"name": "timeColumn",
+			"label": "Time Column",
+			"dataType":"TIME",
+			"notNull":true
+		},
+		{
+			"name": "timeColumnOpt",
+			"label": "Time Column Optional",
+			"dataType":"TIME"
+		},
+		{
+			"name": "dateTimeColumn",
+			"label": "Date Time Column",
+			"dataType":"DATETIME",
+			"notNull":true
+		},
+		{
+			"name": "dateTimeColumnOpt",
+			"label": "Date Time Column Optional",
+			"dataType":"DATETIME"
+		},
+
+		{
+			"name": "recordCreator",
+			"fieldType":"CREATOR"
+		},
+		{
+			"name": "recordCreateTime",
+			"fieldType":"CREATETIME"
+		},
+		{
+			"name": "recordUpdator",
+			"fieldType":"UPDATOR"
+		},
+		{
+			"name": "recordUpdateTime",
+			"fieldType":"UPDATETIME"
+		},
+		{
+			"name": "recordVersion",
+			"fieldType":"RECORDVERSION"
+		}
+	],
+"fieldGroups": {
+		"insert1":["pk1","pk2","strColumn","intColumn","decColumn","dateColumn","timeColumn","dateTimeColumn","strColumnOpt","intColumnOpt","decColumnOpt","dateColumnOpt","timeColumnOpt","dateTimeColumnOpt","recordCreator","recordCreateTime","recordVersion"]
+		,"insert2":["pk1","pk2","strColumn","intColumn","decColumn","dateColumn","timeColumn","dateTimeColumn","recordCreator","recordCreateTime","recordVersion"]
+		,"update1":["pk1","pk2","strColumn","intColumn","decColumn","dateColumn","timeColumn","dateTimeColumn","strColumnOpt","intColumnOpt","decColumnOpt","dateColumnOpt","timeColumnOpt","dateTimeColumnOpt","recordUpdator","recordUpdateTime","recordVersion"]
+		,"update2":["pk1","pk2","strColumn","intColumn","decColumn","dateColumn","timeColumn","dateTimeColumn","recordUpdator","recordUpdateTime","recordVersion"]
+    }
+}

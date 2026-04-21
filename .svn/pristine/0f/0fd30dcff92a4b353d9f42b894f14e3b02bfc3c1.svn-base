@@ -1,0 +1,50 @@
+[
+    {
+        "name": "All Actions",
+        "actionMasterBeanList": [
+            {
+                "id": 1,
+                "name": "User Management",
+                "securityKeyList": [
+                    "user-view",
+                    "user-manage"
+                ],
+                "userTypeList": [
+                    "1"
+                ]
+            },
+            {
+                "id": 2,
+                "name": "Settings",
+                "securityKeyList": [
+                    "refcodevalue-view",
+                    "refcodevalue-manage",
+                    "registry-view",
+                    "registry-manage",
+                    "loginsession-view"
+                ],
+                "userTypeList": [
+                    "1"
+                ]
+            },
+            {
+                "id": 3,
+                "name": "Test Actions",
+                "securityKeyList": [
+                    "location-view",
+                    "location-manage",
+                    "location-upload",
+                    "person-view",
+                    "person-manage",
+                    "country-view",
+                    "country-manage",
+                    "commoncsv-upload",
+                    "batch-tsk1"
+                ],
+                "userTypeList": [
+                    "1"
+                ]
+            }
+        ]
+    }
+]

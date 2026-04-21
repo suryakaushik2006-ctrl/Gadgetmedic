@@ -1,0 +1,22 @@
+{
+"name" : "tester"
+,"tableName" : "TestApp"
+,"columnPrefix" : "T_"
+,"desc" : "Tester's"
+,"fields" : [
+		{
+			"name":"id"
+			,"fieldType":"PRIMARY"
+			,"autoNum":true
+		}	
+		,{
+			"name":"fname"
+			,"label":"First Name"
+			,"dataType":"STRING"
+			,"maxLength":5
+		}
+	]
+,"fieldGroups": {
+		
+    }
+}

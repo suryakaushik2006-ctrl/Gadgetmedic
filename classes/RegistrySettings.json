@@ -1,0 +1,63 @@
+{
+    "otherRegistrySettings":["RegistrySettingsCommonn.json"],
+    "structures": {
+    	"structnseldapsettings": [
+            {
+                "name": "host",
+                "desc": "LDAP Host url",
+                "dataType": "STRING"
+            },
+            {
+                "name": "domain",
+                "desc": "LDAP domain",
+                "dataType": "STRING"
+            },
+            {
+                "name": "searchBase",
+                "desc": "Search Base for ldap query",
+                "dataType": "STRING"
+            },
+            {
+                "name": "returnAttributesCsv",
+                "desc": "Comma separated list of attribute names for querying",
+                "dataType": "STRING"
+            }
+        ]
+    },
+    "configs": [
+        {
+            "name": "server",
+            "childNodes": [
+                {
+                    "name": "appconfig",
+                    "entries": [
+                        {
+                            "name": "allowlocationdelete",
+                            "desc": "Allow delete of locatons Y/N",
+                            "valueType": "SINGLE",
+                            "dataType": "BOOLEAN",
+                            "value": false
+                        }
+                    ]
+                },
+                {
+                	"name": "login",
+                	"entries" : [
+                		{
+                            "name": "nseldapsettings",
+                            "desc": "NSE LDAP Password manager settings",
+                            "valueType": "SINGLE",
+                            "structure": "structnseldapsettings",
+                            "value": {
+                                "host": "ldaps://172.20.2.142:636",
+                                "domain": "nseroot",
+                                "searchBase": "DC=NSEROOT, DC=COM",
+                                "returnAttributesCsv": "displayName"
+                            }
+                        }
+                	]
+                }
+            ]
+        }
+    ]
+}

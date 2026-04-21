@@ -1,0 +1,29 @@
+[
+	{
+		"id":"country",
+		"label":"Country Master",
+		"beanClass":"com.xlx.samplen.test.bean.CountryMasterBean",
+		"tableName":"CountryMaster",
+		"handler":null,
+		"secKey":null,
+		"listFields":["code", "name","independenceDate","economyStatus"],
+		"filterFields":["economyStatus", "name"],
+		"orderBy":"",
+		"secure":true,
+		"limit":0,
+		"defaultFilters":{"economyStatus":2}
+	},
+	{
+		"id":"person",
+		"label":"Persons",
+		"beanClass":"com.xlx.samplen.test.bean.PersonBean",
+		"tableName":"Persons",
+		"handler":null,
+		"secKey":null,
+		"listFields":["firstName","middleName","lastName","gender","age","salary","dateOfBirth","bedTime","lastSeen","birthCity","locId","married","favSport","favSportCountry"],
+		"filterFields":["gender","age","dateOfBirth","birthCity","locId","favSport"],
+		"orderBy":"",
+		"secure":true,
+		"limit":0
+	}
+]

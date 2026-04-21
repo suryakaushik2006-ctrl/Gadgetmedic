@@ -1,0 +1,94 @@
+[
+	{
+		"key":"PERSONPHOTO",
+		"extensions":".jpg,.png,.bmp,.jpeg",
+		"uploadPath":"{{baseUploadFolder}}\\PERSONPHOTO\\",
+		"secure":true,
+		"accessManager":"com.xlx.samplen.test.bo.UploadAccessManager"
+	},
+	{
+		"key":"LOCATIONDOCUMENT",
+		"extensions":".jpg,.png,.bmp,.jpeg",
+		"uploadPath":"{{baseUploadFolder}}\\LOCATIONDOCUMENT\\",
+		"dateFormat":"yyyyMMdd",
+		"dbStore1":"LOCDOC",
+		"secKey":"location-view",
+		"secure":true,
+		"accessManager":"com.xlx.samplen.test.bo.UploadAccessManager"
+	},
+	{
+		"key":"employee",
+		"extensions":".csv,.txt",
+		"handler":"com.xlx.samplen.test.bo.EmployeeUploader",
+		"uploadPath":"{{baseUploadFolder}}/EMPLOYEE/",
+		"secure":true,
+		"buildReturnFile":true
+	},
+	{
+		"key":"location",
+		"extensions":".csv,.txt",
+		"handler":"com.xlx.samplen.test.bo.LocationUploader",
+		"uploadPath":"{{baseUploadFolder}}/LOCATION/",
+		"secure":true,
+		"headerCount":1,
+		"buildReturnFile":true,
+		
+		"loadFromServer":true,
+		"sourcePath":"{{serverFileBaseFolder}}",
+		"sourcePath1":"/location",
+		"successFolder":"success",
+		"failFolder":"fail",
+		"filePattern":".*\\.txt",
+		
+		"autoLoad":true,
+		"autoLoader":"Default",
+		"autoLoadInSeparateThread":true,
+		"autoLoadDelaySeconds":5,
+		"autoLoadOnTriggerFile":true,
+		"triggerFilePattern":".*\\.trg",
+		"schedule" : {
+			"dayScheduleType" : "Interval",
+			"intervalType": "FixedFrequency",
+			"intervalInSeconds" : 30,
+			"dayStartTime1" : "10:00:00",
+			"dayEndTime1" : "17:00:00"
+		},
+		
+		"remoteServer1":"locationFileRemoteServerSftp"
+	},
+	{
+		"key":"ucc",
+		"extensions":".xls, .xlsx",
+		"handler":"com.xlx.commonn.report.GenericDataUploader",
+		"uploadPath":"D:/app/icexreports/uploads/",
+		
+		"label":"UCC Data",
+		"type":"Excel",
+		"beanMetaFile":"com\\xlx\\icex\\reporttool\\data\\bean\\UccBean.json",
+		
+		"headerCount":1,
+		"buildReturnFile":true,
+		"fileStore":null,
+		"storeConnection":null,
+		"transactionMode":"Row",
+		"secure":false
+	},
+	{
+		"key":"commoncsv",
+		"extensions":".csv,.txt",
+		"handler":"com.xlx.commonn.report.GenericDataUploader",
+		"uploadPath":"{{baseUploadFolder}}\\countries",
+		
+		"label":"Product Multipliers",
+		"type":"Delimited",
+		"delimiter":",",
+		"beanMetaFile":"com\\xlx\\samplen\\test\\bean\\CountryMasterBean.json",
+		
+		"headerCount":1,
+		"buildReturnFile":true,
+		"fileStore":null,
+		"storeConnection":null,
+		"transactionMode":"File",
+		"secure":false
+	}
+]
